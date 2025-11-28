@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>KL Student Portal – Theme Switcher</title>
+  <style>
+    /* Light Theme */
+    :root[data-theme="light"] {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --card: #f7f7f7;
+      --btn-bg: #1a1a1a;
+      --btn-text: #ffffff;
+    }
+
+    /* Dark Theme */
+    :root[data-theme="dark"] {
+      --bg: #121212;
+      --text: #ffffff;
+      --card: #1e1e1e;
+      --btn-bg: #ffffff;
+      --btn-text: #000000;
+    }
+
+    /* Global Styles */
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Toggle Button */
+    #toggle-btn {
+      padding: 10px 20px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    /* Card Components */
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: background 0.3s, color 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="toggle-btn">Switch Theme</button>
+
+  <div class="card">
+    <h2>Student Dashboard</h2>
+    <p>Your active theme will appear across all components.</p>
+  </div>
+
+  <div class="card">
+    <h2>Attendance Summary</h2>
+    <p>This card also updates with the selected theme.</p>
+  </div>
+
+  <script>
+    // Load saved theme
+    let theme = localStorage.getItem("theme") || "light";
+    document.documentElement.setAttribute("data-theme", theme);
+
+    const btn = document.getElementById("toggle-btn");
+
+    // Update button label
+    function updateButton() {
+      btn.textContent = theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode";
+    }
+
+    updateButton();
+
+    // Toggle theme
+    btn.addEventListener("click", () => {
+      theme = theme === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("theme", theme);
+      updateButton();
+    });
+  </script>
+
+</body>
+</html>
